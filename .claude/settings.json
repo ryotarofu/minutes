@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(npx prettier *)",
+      "Bash(npx eslint *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git commit *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(grep *)"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",       // SSHの鍵（サーバーの合鍵）
+      "Read(~/.aws/**)",       // AWSの認証情報
+      "Read(~/.azure/**)",     // Azureの認証情報
+      "Read(~/.kube/**)",      // Kubernetesの認証情報
+      "Read(~/.gnupg/**)",     // 暗号化の鍵
+      "Read(~/.npmrc)",        // npmのログイン情報
+      "Read(~/.git-credentials)", // Gitのパスワード
+      "Read(~/.config/gh/**)", // GitHubのトークン
+      "Edit(~/.bashrc)",       // 起動設定ファイル（書き換え禁止）
+      "Edit(~/.zshrc)",        // 起動設定ファイル（書き換え禁止）
+      "Bash(rm -rf *)",        // 全削除コマンド
+      "Bash(nc *)",            // 外部通信ツール
+      "Bash(ssh *)",           // リモートサーバー接続
+      "Bash(git push *)",      // 外部への自動アップロード
+      "Read(*.env)",           // パスワードファイル
+      "Read(.env.*)"           // パスワードファイル（全バリエーション）
+    ]
+  },
+  "enableAllProjectMcpServers": false,  // 外部連携の自動読み込みをオフ
+  "sandbox": {
+    "filesystem": {
+      "denyRead": ["./.env", "./.env.*"]  // .envの二重ブロック
+    }
+  }
+}
